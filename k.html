@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family New Year Surprise 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050505;
+    color: #f5d77a;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(#f5d77a 1px, transparent 1px),
+      radial-gradient(#ffffff 1px, transparent 1px);
+    background-size: 55px 55px, 90px 90px;
+    animation: sparkle 5s linear infinite;
+    opacity: .5;
+}
+
+@keyframes sparkle {
+    from { background-position: 0 0, 20px 20px; }
+    to { background-position: 100px 200px, 200px 100px; }
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #f5d77a;
+    text-shadow: 0 0 15px #c99b32;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 650px;
+    color: #fff0c2;
+    margin-bottom: 25px;
+}
+
+button {
+    background: linear-gradient(135deg, #f5d77a, #b8860b);
+    color: #080808;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 0 18px #c99b32;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.gift {
+    font-size: 100px;
+    animation: bounce 1.5s infinite;
+    margin: 20px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+.message-card {
+    border: 1px solid #d6ad48;
+    border-radius: 20px;
+    padding: 30px 20px;
+    max-width: 650px;
+    width: 100%;
+    background: rgba(255, 215, 100, .07);
+    box-shadow: 0 0 25px rgba(218, 165, 32, .2);
+}
+
+#messageText {
+    font-size: 1.35rem;
+}
+
+.gold {
+    color: #f5d77a;
+}
+
+.footer {
+    color: #c9a64d;
+    font-size: .9rem;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen1">
+    <h1>✨ मेरे प्यारे परिवार ✨</h1>
+    <p>
+        इस नए साल पर आपके लिए एक छोटा-सा सरप्राइज है।<br>
+        क्योंकि आप सब मेरी दुनिया की सबसे अनमोल खुशी हैं।
+    </p>
+    <button onclick="showScreen(2)">Open My Surprise 💛</button>
+    <div class="footer">With lots of love ❤️</div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen2">
+    <h1>आपके लिए एक तोहफा 🎁</h1>
+    <div class="gift">🎁</div>
+    <p>इस तोहफे में कुछ खूबसूरत बातें छिपी हैं।</p>
+    <button onclick="showScreen(3)">तोहफा खोलें ✨</button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen3">
+    <h1>मेरे परिवार के नाम ❤️</h1>
+    <p>
+        परिवार सिर्फ एक रिश्ता नहीं होता,<br>
+        बल्कि प्यार, विश्वास और साथ का खूबसूरत एहसास होता है।
+        <br><br>
+        मेरी हर खुशी की वजह आप सब हैं।
+    </p>
+    <button onclick="startMessages()">आगे बढ़ें 💛</button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen4">
+    <h1>दिल से कुछ बातें 💌</h1>
+
+    <div class="message-card">
+        <p id="messageText"></p>
+        <p class="gold" id="messageNumber"></p>
+    </div>
+
+    <button id="nextButton" onclick="nextMessage()">अगला संदेश ➜</button>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="screen5">
+    <h1>🎆 नववर्ष 2027 की शुभकामनाएँ 🎆</h1>
+
+    <p>
+        ईश्वर से यही प्रार्थना है कि हमारा परिवार हमेशा
+        खुशियों से भरा रहे।
+        <br><br>
+        हर चेहरे पर मुस्कान हो, हर दिल में प्यार हो
+        और हमारा साथ हमेशा बना रहे।
+        <br><br>
+        आप सभी को नववर्ष 2027 की हार्दिक शुभकामनाएँ!
+        <br><br>
+        <span class="gold">आप सब मेरे लिए सबसे अनमोल हैं। ❤️</span>
+    </p>
+
+    <div class="gift">🎉❤️🎉</div>
+    <h1>Happy New Year 2027!</h1>
+    <button onclick="showScreen(1)">फिर से देखें ↻</button>
+</section>
+
+<script>
+
+const familyMessages = [
+    "मेरा परिवार मेरी सबसे बड़ी ताकत है। आप सबका साथ मेरे लिए सबसे बड़ा उपहार है। ❤️",
+
+    "भगवान करे हमारे घर में हमेशा खुशियाँ, प्यार और शांति बनी रहे। 🪔",
+
+    "बीते साल की हर अच्छी याद के लिए धन्यवाद। आने वाला साल और भी खूबसूरत हो। ✨",
+
+    "हमारे बीच चाहे कितनी भी नोकझोंक हो, लेकिन हमारा प्यार हमेशा सबसे खास रहेगा। 💛",
+
+    "आप सभी के सपने पूरे हों, जीवन में सफलता मिले और चेहरे पर हमेशा मुस्कान रहे। 🌸",
+
+    "मेरी हर मुश्किल में साथ देने और हर खुशी को खास बनाने के लिए आप सभी का धन्यवाद। ❤️",
+
+    "नया साल हमारे परिवार के लिए ढेर सारी खुशियाँ, अच्छा स्वास्थ्य और नई उम्मीदें लेकर आए। 🎆"
+];
+
+let currentMessage = 0;
+
+function showScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+}
+
+function startMessages() {
+    currentMessage = 0;
+    showScreen(4);
+    displayMessage();
+}
+
+function displayMessage() {
+    document.getElementById("messageText").textContent =
+        familyMessages[currentMessage];
+
+    document.getElementById("messageNumber").textContent =
+        "संदेश " + (currentMessage + 1) + " / " + familyMessages.length;
+
+    const button = document.getElementById("nextButton");
+
+    if (currentMessage === familyMessages.length - 1) {
+        button.textContent = "आखिरी सरप्राइज 🎆";
+    } else {
+        button.textContent = "अगला संदेश ➜";
+    }
+}
+
+function nextMessage() {
+    if (currentMessage < familyMessages.length - 1) {
+        currentMessage++;
+        displayMessage();
+    } else {
+        showScreen(5);
+    }
+}
+
+</script>
+
+</body>
+</html>
